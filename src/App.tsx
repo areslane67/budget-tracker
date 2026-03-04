@@ -1,35 +1,85 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import { TransactionForm } from './components/TransactionForm';
+import { TransactionList } from './components/TransactionList';
+import { Balance } from './components/Balance';
+import { Filter } from './components/Filter';
+import './App.css';
+import './styles/App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+interface Transaction {
+  id: number;
+  title: string;
+  amount: number;
+  type: 'income' | 'expense';
+  date: string;
 }
 
-export default App
+type FilterType = 'all' | 'income' | 'expense';
+
+function App() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [filter, setFilter] = useState<FilterType>('all');
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const savedTransactions = localStorage.getItem('transactions');
+    if (savedTransactions) {
+      try {
+        setTransactions(JSON.parse(savedTransactions));
+      } catch (error) {
+        console.error('Failed to load transactions:', error);
+      }
+    }
+  }, []);
+
+  // Save to localStorage whenever transactions change
+  useEffect(() => {
+    localStorage.setItem('transactions', JSON.stringify(transactions));
+  }, [transactions]);
+
+  const handleAddTransaction = (transaction: Transaction) => {
+    setTransactions([...transactions, transaction]);
+  };
+
+  const handleDeleteTransaction = (id: number) => {
+    setTransactions(transactions.filter((t) => t.id !== id));
+  };
+
+  // Filter transactions
+  const filteredTransactions = transactions.filter((t) => {
+    if (filter === 'all') return true;
+    return t.type === filter;
+  });
+
+  return (
+    <div className="app">
+      <header className="app-header">
+        <h1>💰 Budget Tracker</h1>
+        <p>Manage your income and expenses</p>
+      </header>
+
+      <main className="app-main">
+        <div className="app-content">
+          <div className="left-section">
+            <TransactionForm onAddTransaction={handleAddTransaction} />
+          </div>
+
+          <div className="right-section">
+            <Balance transactions={filteredTransactions} />
+            <Filter currentFilter={filter} onFilterChange={setFilter} />
+            <TransactionList
+              transactions={filteredTransactions}
+              onDelete={handleDeleteTransaction}
+            />
+          </div>
+        </div>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; 2026 Budget Tracker. Made with React + Vite</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

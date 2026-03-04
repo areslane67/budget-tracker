@@ -1,0 +1,100 @@
+.transaction-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.transaction-list.empty {
+  text-align: center;
+  color: #999;
+  padding: 3rem 2rem;
+  font-size: 1.1rem;
+}
+
+.transaction-list h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transactions-table thead {
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #ddd;
+}
+
+.transactions-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.transactions-table tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.transactions-table tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.transactions-table td {
+  padding: 1rem;
+  color: #666;
+}
+
+.col-title {
+  font-weight: 500;
+  color: #333;
+}
+
+.col-type {
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+
+.col-amount {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.col-amount.income {
+  color: #4CAF50;
+}
+
+.col-amount.expense {
+  color: #f44336;
+}
+
+.col-date {
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.col-action {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .transaction-list {
+    padding: 1rem;
+  }
+
+  .transactions-table {
+    font-size: 0.9rem;
+  }
+
+  .transactions-table th,
+  .transactions-table td {
+    padding: 0.75rem 0.5rem;
+  }
+}
