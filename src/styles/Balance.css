@@ -1,3 +1,7 @@
+.balance-section {
+  margin-bottom: 2rem;
+}
+
 .balance-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -11,6 +15,12 @@
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.balance-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .balance-card h3 {
@@ -45,6 +55,105 @@
   color: #f44336;
 }
 
+/* Distribution bar */
+.distribution-bar {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.bar-container {
+  display: flex;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.bar-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.bar-segment.income {
+  background-color: #4CAF50;
+}
+
+.bar-segment.expense {
+  background-color: #f44336;
+}
+
+.bar-label {
+  color: white;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.bar-legend {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.bar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-dot.income {
+  background-color: #4CAF50;
+}
+
+.legend-dot.expense {
+  background-color: #f44336;
+}
+
+/* Stats info */
+.stats-info {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.stat-item label {
+  font-size: 0.85rem;
+  color: #999;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-item span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+}
+
 @media (max-width: 768px) {
   .balance-container {
     grid-template-columns: 1fr;
@@ -53,4 +162,14 @@
   .balance-card .amount {
     font-size: 1.5rem;
   }
+
+  .bar-legend {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .stats-info {
+    grid-template-columns: 1fr;
+  }
 }
+
