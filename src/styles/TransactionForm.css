@@ -44,6 +44,30 @@
   box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
 }
 
+.char-count {
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 0.25rem;
+}
+
+.amount-input {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.amount-input .currency {
+  position: absolute;
+  left: 0.75rem;
+  color: #999;
+  font-weight: 600;
+}
+
+.amount-input input {
+  padding-left: 2rem;
+  width: 100%;
+}
+
 .error-message {
   background-color: #fee;
   color: #c33;
@@ -52,6 +76,29 @@
   margin-bottom: 1rem;
   font-size: 0.9rem;
   border-left: 4px solid #c33;
+  animation: slideIn 0.3s ease-out;
+}
+
+.success-message {
+  background-color: #efe;
+  color: #3c3;
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  border-left: 4px solid #3c3;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .btn-submit {
@@ -74,3 +121,4 @@
 .btn-submit:active {
   transform: scale(0.98);
 }
+

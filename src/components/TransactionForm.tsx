@@ -17,22 +17,42 @@ export function TransactionForm({ onAddTransaction }: TransactionFormProps) {
   const [type, setType] = useState<'income' | 'expense'>('expense');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  // Validation functions
+  const validateTitle = (value: string): boolean => {
+    return value.trim().length > 0 && value.trim().length <= 100;
+  };
+
+  const validateAmount = (value: string): boolean => {
+    const num = parseFloat(value);
+    return !isNaN(num) && num > 0 && num <= 999999.99;
+  };
+
+  const validateDate = (value: string): boolean => {
+    if (!value) return false;
+    const selectedDate = new Date(value);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return selectedDate <= today;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
 
     // Validation
-    if (!title.trim()) {
-      setError('Title is required');
+    if (!validateTitle(title)) {
+      setError('Title must be between 1 and 100 characters');
       return;
     }
-    if (!amount || parseFloat(amount) <= 0) {
-      setError('Amount must be greater than 0');
+    if (!validateAmount(amount)) {
+      setError('Amount must be between 0.01 and 999999.99');
       return;
     }
-    if (!date) {
-      setError('Date is required');
+    if (!validateDate(date)) {
+      setError('Date cannot be in the future');
       return;
     }
 
@@ -50,13 +70,18 @@ export function TransactionForm({ onAddTransaction }: TransactionFormProps) {
     setAmount('');
     setType('expense');
     setDate(new Date().toISOString().split('T')[0]);
+    setSuccess('Transaction added successfully!');
+    
+    // Clear success message after 2 seconds
+    setTimeout(() => setSuccess(''), 2000);
   };
 
   return (
     <form onSubmit={handleSubmit} className="transaction-form">
-      <h2>Add Transaction</h2>
+      <h2>💳 Add Transaction</h2>
 
       {error && <div className="error-message">{error}</div>}
+      {success && <div className="success-message">{success}</div>}
 
       <div className="form-group">
         <label htmlFor="title">Title *</label>
@@ -66,22 +91,28 @@ export function TransactionForm({ onAddTransaction }: TransactionFormProps) {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="e.g., Salary, Groceries..."
+          maxLength={100}
           required
         />
+        <span className="char-count">{title.length}/100</span>
       </div>
 
       <div className="form-group">
         <label htmlFor="amount">Amount *</label>
-        <input
-          id="amount"
-          type="number"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          placeholder="0.00"
-          step="0.01"
-          min="0"
-          required
-        />
+        <div className="amount-input">
+          <span className="currency">$</span>
+          <input
+            id="amount"
+            type="number"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            placeholder="0.00"
+            step="0.01"
+            min="0"
+            max="999999.99"
+            required
+          />
+        </div>
       </div>
 
       <div className="form-group">
@@ -91,8 +122,8 @@ export function TransactionForm({ onAddTransaction }: TransactionFormProps) {
           value={type}
           onChange={(e) => setType(e.target.value as 'income' | 'expense')}
         >
-          <option value="expense">Expense</option>
-          <option value="income">Income</option>
+          <option value="expense">📤 Expense</option>
+          <option value="income">📥 Income</option>
         </select>
       </div>
 
@@ -107,7 +138,8 @@ export function TransactionForm({ onAddTransaction }: TransactionFormProps) {
         />
       </div>
 
-      <button type="submit" className="btn-submit">Add Transaction</button>
+      <button type="submit" className="btn-submit">+ Add Transaction</button>
     </form>
   );
 }
+
