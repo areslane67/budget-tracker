@@ -14,18 +14,28 @@ interface TransactionListProps {
   onDelete: (id: number) => void;
 }
 
+type SortOrder = 'newest' | 'oldest' | 'highest' | 'lowest';
+
 export function TransactionList({ transactions, onDelete }: TransactionListProps) {
-  if (transactions.length === 0) {
+  // Sort transactions by date (newest first)
+  const sortedTransactions = [...transactions].sort((a, b) => {
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+
+  if (sortedTransactions.length === 0) {
     return (
       <div className="transaction-list empty">
-        <p>No transactions yet. Add one to get started!</p>
+        <p>📋 No transactions yet. Add one to get started!</p>
       </div>
     );
   }
 
   return (
     <div className="transaction-list">
-      <h2>Transactions</h2>
+      <div className="list-header">
+        <h2>📊 Transactions</h2>
+        <span className="transaction-count">{sortedTransactions.length} transaction{sortedTransactions.length !== 1 ? 's' : ''}</span>
+      </div>
       <table className="transactions-table">
         <thead>
           <tr>
@@ -37,7 +47,7 @@ export function TransactionList({ transactions, onDelete }: TransactionListProps
           </tr>
         </thead>
         <tbody>
-          {transactions.map((transaction) => (
+          {sortedTransactions.map((transaction) => (
             <TransactionItem
               key={transaction.id}
               transaction={transaction}
@@ -49,3 +59,4 @@ export function TransactionList({ transactions, onDelete }: TransactionListProps
     </div>
   );
 }
+
