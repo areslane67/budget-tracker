@@ -16,25 +16,48 @@ interface Transaction {
 
 type FilterType = 'all' | 'income' | 'expense';
 
+const STORAGE_KEY = 'budgetTrackerTransactions';
+
 function App() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [filter, setFilter] = useState<FilterType>('all');
 
-  // Load from localStorage on mount
+  /**
+   * Load transactions from localStorage on component mount
+   * Uses try-catch to handle corrupted data gracefully
+   */
   useEffect(() => {
-    const savedTransactions = localStorage.getItem('transactions');
-    if (savedTransactions) {
+    const loadTransactions = () => {
       try {
-        setTransactions(JSON.parse(savedTransactions));
+        const savedTransactions = localStorage.getItem(STORAGE_KEY);
+        if (savedTransactions) {
+          const parsed = JSON.parse(savedTransactions);
+          if (Array.isArray(parsed)) {
+            setTransactions(parsed);
+            console.log(`✅ Loaded ${parsed.length} transactions from localStorage`);
+          }
+        }
       } catch (error) {
-        console.error('Failed to load transactions:', error);
+        console.error('❌ Failed to load transactions from localStorage:', error);
+        localStorage.removeItem(STORAGE_KEY);
       }
-    }
+    };
+    loadTransactions();
   }, []);
 
-  // Save to localStorage whenever transactions change
+  /**
+   * Persist transactions to localStorage whenever the transactions array changes
+   * This effect runs after every state update to keep data in sync
+   */
   useEffect(() => {
-    localStorage.setItem('transactions', JSON.stringify(transactions));
+    try {
+      if (transactions.length > 0) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+        console.log(`💾 Saved ${transactions.length} transactions to localStorage`);
+      }
+    } catch (error) {
+      console.error('❌ Failed to save transactions to localStorage:', error);
+    }
   }, [transactions]);
 
   const handleAddTransaction = (transaction: Transaction) => {
@@ -45,11 +68,19 @@ function App() {
     setTransactions(transactions.filter((t) => t.id !== id));
   };
 
-  // Filter transactions
+  // Filter transactions based on selected filter
   const filteredTransactions = transactions.filter((t) => {
     if (filter === 'all') return true;
     return t.type === filter;
   });
+
+  const handleClearAll = () => {
+    if (window.confirm('Are you sure you want to delete all transactions? This action cannot be undone.')) {
+      setTransactions([]);
+      localStorage.removeItem(STORAGE_KEY);
+      console.log('🗑️  All transactions cleared');
+    }
+  };
 
   return (
     <div className="app">
@@ -71,6 +102,11 @@ function App() {
               transactions={filteredTransactions}
               onDelete={handleDeleteTransaction}
             />
+            {transactions.length > 0 && (
+              <button onClick={handleClearAll} className="btn-clear-all">
+                🗑️ Clear All Transactions
+              </button>
+            )}
           </div>
         </div>
       </main>
